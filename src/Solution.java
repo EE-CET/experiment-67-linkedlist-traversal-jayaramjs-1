@@ -6,18 +6,34 @@ public class Solution {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         
-        // TODO: Read the integer N
+        // Step 1: Read the number of elements
+        if (!scanner.hasNextInt()) return;
+        int n = scanner.nextInt();
         
-        // TODO: Create a LinkedList of Integers
+        // Step 2: Create a LinkedList and add elements
+        LinkedList<Integer> list = new LinkedList<>();
+        for (int i = 0; i < n; i++) {
+            list.add(scanner.nextInt());
+        }
         
-        // TODO: Read N integers and add them to the LinkedList
+        // Step 3: Initialize the ListIterator
+        ListIterator<Integer> iterator = list.listIterator();
         
-        // TODO: Create a ListIterator for the LinkedList
+        // Step 4: Traverse Forward
+        System.out.print("Forward:");
+        while (iterator.hasNext()) {
+            System.out.print(" " + iterator.next());
+        }
+        System.out.println();
         
-        // TODO: Traverse the list in the forward direction and print the elements
+        // Step 5: Traverse Backward
+        // The iterator is currently at the end of the list after the forward loop
+        System.out.print("Backward:");
+        while (iterator.hasPrevious()) {
+            System.out.print(" " + iterator.previous());
+        }
+        System.out.println();
         
-        // TODO: Traverse the list in the backward direction and print the elements
-        
-        
+        scanner.close();
     }
 }
